@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Biyahe Manolo Fortich – Commute time & fare tracker</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="panel" aria-label="Commute planner">
+
+      <header class="masthead">
+        <h1>Biyahe Manolo Fortich</h1>
+        <div class="signboard" id="signboard" aria-live="polite">
+          <span id="sbFrom">Pick a start</span>
+          <span class="sb-arrow" aria-hidden="true">⇄</span>
+          <span id="sbTo">Pick a destination</span>
+        </div>
+      </header>
+
+      <section class="block" aria-labelledby="routeHead">
+        <h2 id="routeHead">Route</h2>
+
+        <div class="field">
+          <label for="fromInput">From</label>
+          <div class="field-row">
+            <input id="fromInput" type="text" placeholder="Search a place or barangay" autocomplete="off" />
+            <button class="icon-btn" data-search="from" title="Search" aria-label="Search start">🔍</button>
+            <button class="icon-btn" data-pick="from" title="Pick on map" aria-label="Pick start on map">📍</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="toInput">To</label>
+          <div class="field-row">
+            <input id="toInput" type="text" placeholder="Search a place or barangay" autocomplete="off" />
+            <button class="icon-btn" data-search="to" title="Search" aria-label="Search destination">🔍</button>
+            <button class="icon-btn" data-pick="to" title="Pick on map" aria-label="Pick destination on map">📍</button>
+          </div>
+        </div>
+
+        <ul id="suggest" class="suggest" hidden></ul>
+        <p id="hint" class="hint">Search, or tap 📍 then tap the map. You can also drag the A and B pins.</p>
+
+        <div class="route-actions">
+          <button id="swapBtn" class="ghost">Swap A and B</button>
+          <button id="resetBtn" class="ghost">Clear route</button>
+        </div>
+      </section>
+
+      <section class="block" aria-labelledby="vehHead">
+        <div class="block-head">
+          <h2 id="vehHead">Vehicle</h2>
+          <label class="check">
+            <input type="checkbox" id="discount" />
+            <span>20% discount (student, senior, PWD)</span>
+          </label>
+        </div>
+        <div id="vehicles" class="vehicles" role="radiogroup" aria-label="Choose a vehicle"></div>
+      </section>
+
+      <section class="block result" id="result" aria-labelledby="resHead" hidden>
+        <h2 id="resHead">Your trip</h2>
+        <div class="stats">
+          <div class="stat"><span class="stat-label">Fare</span><strong id="rFare">–</strong></div>
+          <div class="stat"><span class="stat-label">Commute time</span><strong id="rTime">–</strong></div>
+          <div class="stat"><span class="stat-label">Distance</span><strong id="rDist">–</strong></div>
+        </div>
+        <p id="rBreak" class="hint"></p>
+
+        <div class="timer">
+          <div>
+            <span class="stat-label">Actual ride timer</span>
+            <div id="timerDisplay" class="timer-display">00:00</div>
+          </div>
+          <button id="timerBtn" class="solid">Start ride</button>
+        </div>
+
+        <button id="saveBtn" class="solid wide">Save this trip</button>
+      </section>
+
+      <section class="block" aria-labelledby="wxHead">
+        <h2 id="wxHead">Weather</h2>
+        <div id="weather" class="weather">Loading weather…</div>
+      </section>
+
+      <section class="block" aria-labelledby="logHead">
+        <div class="block-head">
+          <h2 id="logHead">Trip log</h2>
+          <button id="clearLog" class="link">Clear all</button>
+        </div>
+        <div class="totals" id="totals"></div>
+        <div class="table-wrap">
+          <table id="logTable">
+            <thead>
+              <tr><th>Trip</th><th>Ride</th><th>Time</th><th>Fare</th><th></th></tr>
+            </thead>
+            <tbody id="logBody"></tbody>
+          </table>
+        </div>
+        <p id="logEmpty" class="hint">No trips saved yet. Plan a route and tap Save this trip.</p>
+      </section>
+
+      <section class="block" aria-labelledby="setHead">
+        <details>
+          <summary id="setHead">Fare rates and weather key</summary>
+          <p class="hint">Fares are estimates. Edit them to match what you actually pay. Fare = base fare, plus the per-km rate for every km beyond the base distance.</p>
+          <div class="table-wrap">
+            <table id="rateTable">
+              <thead><tr><th>Vehicle</th><th>Base ₱</th><th>Base km</th><th>₱ / km</th></tr></thead>
+              <tbody id="rateBody"></tbody>
+            </table>
+          </div>
+          <button id="resetRates" class="link">Restore default rates</button>
+
+          <div class="field key-field">
+            <label for="wxKey">WeatherAPI.com key (optional)</label>
+            <div class="field-row">
+              <input id="wxKey" type="password" placeholder="Leave empty to use Open-Meteo" autocomplete="off" />
+              <button id="saveKey" class="icon-btn" aria-label="Save key">Save</button>
+            </div>
+            <p class="hint">Without a key the app uses Open-Meteo, which is free and needs no signup.</p>
+          </div>
+        </details>
+      </section>
+
+      <footer class="foot">
+        Map © OpenStreetMap contributors · Routing by OSRM · Search by Nominatim · Weather by WeatherAPI.com / Open-Meteo
+      </footer>
+    </aside>
+
+    <main class="map-wrap">
+      <div id="map" role="application" aria-label="Map of Manolo Fortich"></div>
+      <div id="mapBanner" class="map-banner" hidden></div>
+    </main>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
