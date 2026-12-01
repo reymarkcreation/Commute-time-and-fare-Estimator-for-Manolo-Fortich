@@ -36,26 +36,19 @@ function isInsideManoloFortich(location) {
 // 3. WEATHER ELEMENTS
 
 const apiKeyInput = document.getElementById("apiKey");
-
 const status = document.getElementById("status");
-
 const weatherDetails = document.getElementById("weatherDetails");
-
 const cache = new Map();
-
 const CACHE_MS = 10 * 60 * 1000;
 
 // 4. WEATHER API FUNCTION
 
 async function getLocationWeather(location) {
   const apiKey = apiKeyInput.value.trim();
-
   if (!apiKey) {
     throw new Error("Please enter your OpenWeather API key.");
   }
-
   const cacheId = `${location.lat.toFixed(3)}|${location.lon.toFixed(3)}|${apiKey}`;
-
   const saved = cache.get(cacheId);
 
   if (saved && Date.now() - saved.time < CACHE_MS) {

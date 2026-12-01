@@ -4,12 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Manolo Fortich Weather & Commute Finder</title>
-
-    <link
-      rel="stylesheet"
-      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
-    />
-
+    <link rel="stylesheet"href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
@@ -17,16 +12,13 @@
       <h1>Commute time and fare tracker for Manolo Fortich</h1>
       <p>Weather updates and local route planning</p>
     </header>
-
     <main>
       <section class="panel">
         <h2>Weather Information</h2>
-
         <input
           type="password"
           id="apiKey"
-          placeholder="Enter your OpenWeather API Key"
-        />
+          placeholder="Enter your OpenWeather API Key"/>
 
         <p id="status">Click the map marker to view weather.</p>
 
@@ -35,13 +27,10 @@
 
       <section class="panel">
         <h2>Commute Route Finder</h2>
-
         <p id="routeInstruction">
           Click inside the green circle to select your starting point.
         </p>
-
         <label for="vehicleType">Transportation:</label>
-
         <select id="vehicleType">
           <option value="jeepney">Jeepney</option>
           <option value="multicab">Multicab</option>
@@ -58,22 +47,18 @@
 
         <button id="resetRoute">Reset Route</button>
       </section>
-
       <section class="map-section">
         <h2>Manolo Fortich Map</h2>
         <p>
           Select your starting point and destination inside the green coverage
           area.
         </p>
-
         <div id="map"></div>
       </section>
     </main>
-
     <footer>
       <p>Weather data by OpenWeather | Map data © OpenStreetMap</p>
     </footer>
-
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script src="script.js"></script>
   </body>
