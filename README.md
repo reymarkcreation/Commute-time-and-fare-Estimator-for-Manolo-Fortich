@@ -3,15 +3,7 @@
 ## Project Description
 A web-based application that helps users estimate travel distance, driving time, and transportation fares within Manolo Fortich, Bukidnon. It also displays current weather information for selected locations.
 
-## Features
-- Interactive map for selecting starting and destination points.
-- Route visualization with distance calculation.
-- Estimated driving time.
-- Current weather information for selected locations.
-- Transportation selection (Jeepney, Multicab, Tricycle, and Bus).
-- Estimated fare calculation based on distance.
-- Reset route functionality.
-- Location selection limited to an approximate 10 km radius around the map center.
+
 
 ## Technologies Used
 - HTML – Website structure.
